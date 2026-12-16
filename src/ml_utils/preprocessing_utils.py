@@ -11,6 +11,7 @@ Python: >= 3.10
 from __future__ import annotations
 
 from collections.abc import Iterable
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -88,7 +89,7 @@ def infer_feature_groups(
             categorical_cols.append(col)
         elif col in forced_num:
             continuous_cols.append(col)
-        elif unique_vals.issubset({True, False, 0, 1}) and n_unique <= 2:
+        elif unique_vals.issubset({0, 1}) and n_unique <= 2:
             binary_cols.append(col)
         elif pd.api.types.is_float_dtype(series):
             continuous_cols.append(col)
