@@ -96,13 +96,16 @@ results = evaluate_regressor(
 print(results["r2"], results["mae"])
 ```
 
-### Running Tests
+## Running Tests
+
+Install the package with test dependencies (`pytest`):
+
+```bash
+pip install -e ".[dev]"
+````
+
+Run the test suite:
 ```Bash
 pytest
 ```
-
-
-### Tests `pytest` (`tests/`)
-
-#### `tests/test_cleaning_utils.py`
 
