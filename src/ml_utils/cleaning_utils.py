@@ -91,7 +91,7 @@ def get_special_columns(
     boolean_cols: list[str] = []
     for col in df.columns:
         non_null = set(df[col].dropna().unique())
-        if non_null and non_null.issubset({True, False, 0, 1}) and all(
+        if non_null and non_null.issubset({0, 1}) and all(
             isinstance(v, (bool, np.bool_, int, np.integer)) for v in non_null
         ):
             boolean_cols.append(col)

@@ -1,4 +1,3 @@
-import numpy as np
 import pandas as pd
 import pytest
 
@@ -35,7 +34,7 @@ def test_correlations_and_drop_collinear() -> None:
         {
             "f1": [1.0, 2.0, 3.0, 4.0],
             "f1_dup": [2.0, 4.0, 6.0, 8.0],
-            "f2": [10.0, 5.0, 2.0, 1.0],
+            "f2": [10.0, 1.0, 10.0, 1.0],
         }
     )
     y = pd.Series([2.0, 4.0, 6.0, 8.0])

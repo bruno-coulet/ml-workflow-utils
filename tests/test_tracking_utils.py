@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import mlflow
+import pytest
 
 from ml_utils.tracking_utils import (
     ensure_experiment,
@@ -21,7 +22,10 @@ def test_flatten_classification_report() -> None:
     assert flat["macro_avg_precision"] == 0.8
 
 
-def test_log_training_run_local(tmp_path: Path) -> None:
+def test_log_training_run_local(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("MLFLOW_ALLOW_FILE_STORE", "true")
     tracking_uri = f"file:{tmp_path / 'mlruns'}"
     artifact_file = tmp_path / "notes.txt"
     artifact_file.write_text("run note", encoding="utf-8")
