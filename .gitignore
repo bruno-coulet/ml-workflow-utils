@@ -1,20 +1,10 @@
-# Python-generated files
+.DS_Store
 __pycache__/
-*.py[oc]
-build/
+*.py[cod]
+*.egg-info/
 dist/
-wheels/
-*.egg-info
-
-# Virtual environments
-.venv
-
-# Sécurité & Environnement
-.env
-*.pyc
-# Data & Assistant IA
-CLAUDE.md
-data/*
-temp/*
-# caches Python
-__pycache__/
+build/
+.pytest_cache/
+.ruff_cache/
+.coverage
+mlruns/
